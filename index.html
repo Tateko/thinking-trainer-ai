@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>思考トレーニングAI — 思考は鍛えられる</title>
+  <meta name="description" content="出来事に対する解釈を再構成し、思考を鍛え、次の行動に変えるAIトレーニングツール">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ===== Navigation Bar ===== -->
+    <nav id="navbar">
+      <div class="nav-left" id="nav-back-btn" style="display:none;" role="button" tabindex="0" aria-label="戻る">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="nav-center" id="nav-branding">
+        <img src="assets/trainer.png" alt="トレーナー" class="nav-avatar" id="nav-avatar">
+        <span class="nav-title" id="nav-title">思考トレーニング</span>
+      </div>
+      <div class="nav-right">
+        <button id="nav-start-btn" class="nav-icon-btn" aria-label="新しいトレーニング">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="nav-dashboard-btn" class="nav-icon-btn" aria-label="ダッシュボード">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="14" y="12" width="7" height="9" rx="1.5" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button id="nav-tasks-btn" class="nav-icon-btn" aria-label="アクションタスク">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="nav-history-btn" class="nav-icon-btn" aria-label="履歴">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button id="nav-settings-btn" class="nav-icon-btn" aria-label="設定">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===== View: Home ===== -->
+    <section id="view-home" class="view active">
+      <div class="home-container">
+        <div class="hero-glow"></div>
+        <!-- Streak Badge -->
+        <div class="streak-badge" id="streak-card" style="display:none;">
+          <span class="streak-badge-count" id="streak-count">0</span>
+          <span class="streak-badge-label">日連続トレーニング中！</span>
+        </div>
+        <img src="assets/trainer.png" alt="思考トレーナー" class="hero-avatar" id="hero-avatar">
+        <h1 class="hero-title">思考は<span class="text-accent">鍛えられる</span>。</h1>
+        <p class="hero-subtitle">出来事と感情と解釈を分け、<br>別の見方を手に入れ、行動に変えろ。</p>
+        <button id="btn-start" class="btn-primary btn-large pulse-glow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          トレーニングを始める
+        </button>
+        <button id="btn-dashboard-home" class="btn-ghost">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="14" y="12" width="7" height="9" rx="1.5" stroke="currentColor" stroke-width="2"/></svg>
+          ダッシュボード
+        </button>
+        <button id="btn-history-home" class="btn-ghost">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
+          過去の記録を見る
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== View: Input Step 1 — 出来事 ===== -->
+    <section id="view-input-event" class="view">
+      <div class="input-container">
+        <div class="step-indicator">
+          <div class="step active">1</div>
+          <div class="step-line"></div>
+          <div class="step">2</div>
+        </div>
+        <div class="trainer-speech">
+          <img src="assets/trainer.png" alt="トレーナー" class="speech-avatar">
+          <div class="speech-bubble">
+            <p>いいか、まず何があったか教えろ。<br><strong>事実だけ</strong>を書け。</p>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="input-event" class="input-label">何があった？</label>
+          <textarea id="input-event" class="text-input" placeholder="例：上司にプレゼンの内容を全否定された" rows="5" maxlength="1000"></textarea>
+          <div class="input-footer">
+            <span class="char-count" id="event-char-count">0 / 1000</span>
+            <button id="btn-voice-event" class="btn-voice" aria-label="音声入力">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 10a7 7 0 0014 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 18v4M8 22h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <button id="btn-next-emotion" class="btn-primary" disabled>
+          次へ — 感情を入力
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== View: Input Step 2 — 感情 ===== -->
+    <section id="view-input-emotion" class="view">
+      <div class="input-container">
+        <div class="step-indicator">
+          <div class="step done">✓</div>
+          <div class="step-line filled"></div>
+          <div class="step active">2</div>
+        </div>
+        <div class="trainer-speech">
+          <img src="assets/trainer.png" alt="トレーナー" class="speech-avatar">
+          <div class="speech-bubble">
+            <p>よし。次は<strong>どう感じたか</strong>だ。<br>感情を正直に選べ。</p>
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label">どう感じた？（複数選択OK）</label>
+          <div class="emotion-grid" id="emotion-grid">
+            <button class="emotion-chip" data-emotion="怒り">😤 怒り</button>
+            <button class="emotion-chip" data-emotion="悲しみ">😢 悲しみ</button>
+            <button class="emotion-chip" data-emotion="不安">😰 不安</button>
+            <button class="emotion-chip" data-emotion="焦り">😣 焦り</button>
+            <button class="emotion-chip" data-emotion="悔しさ">😖 悔しさ</button>
+            <button class="emotion-chip" data-emotion="恐怖">😨 恐怖</button>
+            <button class="emotion-chip" data-emotion="落胆">😞 落胆</button>
+            <button class="emotion-chip" data-emotion="嫉妬">😒 嫉妬</button>
+            <button class="emotion-chip" data-emotion="罪悪感">😔 罪悪感</button>
+            <button class="emotion-chip" data-emotion="孤独感">🥺 孤独感</button>
+            <button class="emotion-chip" data-emotion="劣等感">😓 劣等感</button>
+            <button class="emotion-chip" data-emotion="混乱">🤯 混乱</button>
+          </div>
+          <label for="input-emotion-text" class="input-label sub-label">他に感じたことがあれば</label>
+          <textarea id="input-emotion-text" class="text-input small" placeholder="自由に書いてOK" rows="2" maxlength="300"></textarea>
+        </div>
+        <button id="btn-analyze" class="btn-primary btn-large" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          思考を分析する
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== View: Loading ===== -->
+    <section id="view-loading" class="view">
+      <div class="loading-container">
+        <div class="brain-pulse-wrapper">
+          <img src="assets/icon_brain.png" alt="Brain" class="loading-brain">
+          <div class="pulse-ring ring-1"></div>
+          <div class="pulse-ring ring-2"></div>
+        </div>
+        <h3 class="loading-headline">AIトレーナーが思考を分解中...🔥</h3>
+        <p class="loading-subtext">心の筋肉をほぐしている、待機だ。</p>
+        <div class="loading-steps">
+          <div class="loading-step" id="ls-1"><span class="ls-icon">⏳</span> 事実・感情・解釈を分離</div>
+          <div class="loading-step" id="ls-2"><span class="ls-icon">⏳</span> 認知の偏りをチェック</div>
+          <div class="loading-step" id="ls-3"><span class="ls-icon">⏳</span> 代替解釈を生成</div>
+          <div class="loading-step" id="ls-4"><span class="ls-icon">⏳</span> アクションを決定</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== View: Results ===== -->
+    <section id="view-results" class="view">
+      <div class="results-container">
+        <div class="trainer-speech compact">
+          <img src="assets/trainer.png" alt="トレーナー" class="speech-avatar small">
+          <div class="speech-bubble">
+            <p id="results-intro">分析完了だ。よく読め。</p>
+          </div>
+        </div>
+
+        <!-- Card: 分解 -->
+        <div class="result-card card-decompose" id="card-decompose">
+          <div class="card-header">
+            <div class="card-icon">🔍</div>
+            <h2>① 分解</h2>
+          </div>
+          <div class="card-body" id="result-decompose"></div>
+        </div>
+
+        <!-- Card: 指摘 -->
+        <div class="result-card card-bias" id="card-bias">
+          <div class="card-header">
+            <div class="card-icon">⚡</div>
+            <h2>② 指摘</h2>
+          </div>
+          <div class="card-body" id="result-bias"></div>
+        </div>
+
+        <!-- Card: 再解釈 -->
+        <div class="result-card card-reframe" id="card-reframe">
+          <div class="card-header">
+            <div class="card-icon">💡</div>
+            <h2>③ 再解釈</h2>
+          </div>
+          <div class="card-body" id="result-reframe"></div>
+        </div>
+
+        <!-- Card: 行動 -->
+        <div class="result-card card-action" id="card-action">
+          <div class="card-header">
+            <div class="card-icon">🎯</div>
+            <h2>④ 今すぐやること</h2>
+          </div>
+          <div class="card-body" id="result-action"></div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-save-result" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" stroke="currentColor" stroke-width="2"/><polyline points="17,21 17,13 7,13 7,21" stroke="currentColor" stroke-width="2"/><polyline points="7,3 7,8 15,8" stroke="currentColor" stroke-width="2"/></svg>
+            記録を保存する
+          </button>
+          <button id="btn-new-session" class="btn-ghost">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            新しいトレーニング
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== View: Dashboard ===== -->
+    <section id="view-dashboard" class="view">
+      <div class="dashboard-container">
+        <h1 class="page-title"><img src="assets/icon_chart.png" class="macho-icon-sm" style="vertical-align:text-bottom" /> ダッシュボード</h1>
+        <p class="page-subtitle" id="dashboard-subtitle"></p>
+
+        <!-- Streak Stats Row -->
+        <div class="dash-streak-row">
+          <div class="dash-stat-card dash-stat-streak">
+            <img src="assets/icon_streak.png" class="macho-icon" alt="Streak" />
+            <div class="dash-stat-value" id="dash-streak">0</div>
+            <div class="dash-stat-label">連続日数</div>
+          </div>
+          <div class="dash-stat-card dash-stat-total">
+            <img src="assets/icon_streak.png" class="macho-icon" alt="Total" style="filter: hue-rotate(220deg)" />
+            <div class="dash-stat-value" id="dash-total">0</div>
+            <div class="dash-stat-label">合計回数</div>
+          </div>
+          <div class="dash-stat-card dash-stat-week">
+            <img src="assets/icon_chart.png" class="macho-icon" alt="Week" />
+            <div class="dash-stat-value" id="dash-week">0</div>
+            <div class="dash-stat-label">今週</div>
+          </div>
+        </div>
+
+        <!-- Weekly Activity -->
+        <div class="dash-card">
+          <h2 class="dash-card-title"><img src="assets/icon_chart.png" class="macho-icon-sm" /> 今週のアクティビティ</h2>
+          <div class="weekly-activity" id="weekly-activity"></div>
+        </div>
+
+        <!-- Emotion Frequency -->
+        <div class="dash-card">
+          <h2 class="dash-card-title"><img src="assets/icon_emotion.png" class="macho-icon-sm" /> 感情の傾向</h2>
+          <p class="dash-card-desc">過去のトレーニングで多かった感情</p>
+          <div class="emotion-chart" id="emotion-chart">
+            <div class="dash-empty">まだデータがありません</div>
+          </div>
+        </div>
+
+        <!-- Thought Pattern Analysis -->
+        <div class="dash-card">
+          <h2 class="dash-card-title"><img src="assets/icon_brain.png" class="macho-icon-sm" /> 思考パターン分析</h2>
+          <p class="dash-card-desc">あなたに多い認知の歪み</p>
+          <div class="pattern-chart" id="pattern-chart">
+            <div class="dash-empty">まだデータがありません</div>
+          </div>
+        </div>
+
+        <!-- Monthly Trend -->
+        <div class="dash-card">
+          <h2 class="dash-card-title"><img src="assets/icon_chart.png" class="macho-icon-sm" /> 月間トレンド</h2>
+          <div class="monthly-trend" id="monthly-trend">
+            <div class="dash-empty">まだデータがありません</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== View: History ===== -->
+    <section id="view-history" class="view">
+      <div class="history-container">
+        <h1 class="page-title">トレーニング記録</h1>
+        <p class="page-subtitle" id="history-count"></p>
+        <div id="history-list" class="history-list"></div>
+        <div id="history-empty" class="empty-state" style="display:none;">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" opacity="0.3"/></svg>
+          <p>まだ記録がない。<br>まずは最初のトレーニングから始めよう。</p>
+          <button id="btn-start-from-history" class="btn-primary">トレーニングを始める</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== View: History Detail ===== -->
+    <section id="view-history-detail" class="view">
+      <div class="results-container">
+        <div class="history-detail-header">
+          <span class="history-detail-date" id="detail-date"></span>
+          <div class="delete-header-actions">
+            <button id="btn-delete-record" class="btn-delete-trigger" aria-label="削除メニューを開く">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><polyline points="3,6 5,6 21,6" stroke="currentColor" stroke-width="2"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6" stroke="currentColor" stroke-width="2"/><path d="M10 11v6M14 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div id="delete-confirm-panel" class="delete-confirm-panel">
+              <button id="btn-cancel-delete" class="btn-mini-ghost">キャンセル</button>
+              <button id="btn-confirm-delete" class="btn-mini-danger">削除する</button>
+            </div>
+          </div>
+        </div>
+        <div class="detail-input-summary" id="detail-input-summary"></div>
+        <div class="result-card card-decompose">
+          <div class="card-header"><div class="card-icon">🔍</div><h2>① 分解</h2></div>
+          <div class="card-body" id="detail-decompose"></div>
+        </div>
+        <div class="result-card card-bias">
+          <div class="card-header"><div class="card-icon">⚡</div><h2>② 指摘</h2></div>
+          <div class="card-body" id="detail-bias"></div>
+        </div>
+        <div class="result-card card-reframe">
+          <div class="card-header"><div class="card-icon">💡</div><h2>③ 再解釈</h2></div>
+          <div class="card-body" id="detail-reframe"></div>
+        </div>
+        <div class="result-card card-action">
+          <div class="card-header"><div class="card-icon">🎯</div><h2>④ 今すぐやること</h2></div>
+          <div class="card-body" id="detail-action"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== View: Tasks ===== -->
+    <section id="view-tasks" class="view">
+      <div class="tasks-container">
+        <h1 class="page-title"><img src="assets/icon_streak.png" class="macho-icon-sm" style="vertical-align:text-bottom" /> あなたのミッション</h1>
+        <p class="page-subtitle">AIが提案したアクションを実行し、心の筋肉を鍛えよう</p>
+        
+        <div class="task-list-wrapper">
+          <ul class="task-list" id="task-list">
+            <!-- Tasks will be rendered here -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== View: Settings ===== -->
+    <section id="view-settings" class="view">
+      <div class="settings-container">
+        <h1 class="page-title">設定</h1>
+
+        <div class="settings-group">
+          <h2 class="settings-group-title">AI接続設定</h2>
+          <div class="setting-item">
+            <label for="select-provider" class="input-label">AIプロバイダー</label>
+            <select id="select-provider" class="select-input">
+              <option value="openai">OpenAI (GPT)</option>
+              <option value="gemini">Google Gemini</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label for="input-api-key" class="input-label">APIキー</label>
+            <div class="api-key-input-wrapper">
+              <input type="password" id="input-api-key" class="text-input single-line" placeholder="sk-xxxx... または AIza...">
+              <button id="btn-toggle-key" class="btn-icon-inline" aria-label="表示/非表示">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" id="eye-icon"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="setting-item" id="openai-model-setting">
+            <label for="select-model" class="input-label">モデル</label>
+            <select id="select-model" class="select-input">
+              <option value="gpt-4o-mini">GPT-4o mini（推奨）</option>
+              <option value="gpt-4o">GPT-4o</option>
+              <option value="gpt-4.1-mini">GPT-4.1 mini</option>
+              <option value="gpt-4.1">GPT-4.1</option>
+            </select>
+          </div>
+          <div class="setting-item" id="gemini-model-setting" style="display:none;">
+            <label for="select-gemini-model" class="input-label">モデル</label>
+            <select id="select-gemini-model" class="select-input">
+              <option value="gemini-3-flash">Gemini 3 Flash（推奨）</option>
+              <option value="gemini-3-flash-preview">Gemini 3 Flash Preview</option>
+              <option value="gemini-3.1-flash-lite-preview">Gemini 3.1 Flash Lite</option>
+              <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro</option>
+              <option value="gemini-2.5-flash-preview-04-17">Gemini 2.5 Flash（旧）</option>
+            </select>
+          </div>
+          <button id="btn-save-settings" class="btn-primary">設定を保存</button>
+          <button id="btn-test-api" class="btn-ghost full-width" style="margin-top:8px;">🔌 接続テスト</button>
+          <div id="settings-status" class="settings-status"></div>
+        </div>
+
+        <div class="settings-group">
+          <h2 class="settings-group-title">データ管理</h2>
+          <button id="btn-export-data" class="btn-ghost full-width">📥 データをエクスポート</button>
+          <button id="btn-clear-data" class="btn-danger full-width">🗑️ 全データを削除</button>
+        </div>
+
+        <div class="settings-group">
+          <h2 class="settings-group-title">このアプリについて</h2>
+          <div class="about-text">
+            <p><strong>思考トレーニングAI</strong> v1.0</p>
+            <p>出来事に対する解釈を再構成し、思考を鍛え、次の行動に変えるAIトレーニングツール。</p>
+            <p class="disclaimer">※本アプリは医療的な診断・治療を目的としたものではありません。深刻な精神的問題を抱えている場合は、専門の医療機関にご相談ください。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Safety Modal ===== -->
+    <div id="safety-modal" class="modal" style="display:none;">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content safety-content">
+        <h2>大切なお知らせ</h2>
+        <p>入力いただいた内容から、今とてもつらい状況にあるように感じました。</p>
+        <p>このアプリは思考の整理をサポートするツールですが、<strong>専門的なケアが必要な場合は、以下の相談窓口をご利用ください。</strong></p>
+        <div class="safety-contacts">
+          <div class="safety-contact">
+            <strong>いのちの電話</strong>
+            <a href="tel:0570-783-556">0570-783-556</a>
+          </div>
+          <div class="safety-contact">
+            <strong>よりそいホットライン</strong>
+            <a href="tel:0120-279-338">0120-279-338</a>
+          </div>
+          <div class="safety-contact">
+            <strong>こころの健康相談統一ダイヤル</strong>
+            <a href="tel:0570-064-556">0570-064-556</a>
+          </div>
+        </div>
+        <button id="btn-close-safety" class="btn-primary">閉じる</button>
+      </div>
+    </div>
+
+    <!-- ===== Toast ===== -->
+    <div id="toast" class="toast" style="display:none;"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
